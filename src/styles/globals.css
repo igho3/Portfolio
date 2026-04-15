@@ -1,0 +1,207 @@
+/*
+ * ============================================================
+ * GLOBAL CSS — src/styles/globals.css
+ * ============================================================
+ * This file does three things:
+ *
+ * 1. Imports Tailwind's base/component/utility layers
+ * 2. Defines CSS custom properties (design tokens) that work
+ *    alongside Tailwind — some values are easier as CSS vars
+ *    than utility classes (e.g., clamp() font sizes, easing curves)
+ * 3. Adds global base styles (scrollbar, selection, etc.)
+ *
+ * IMPORTANT: This file is imported in src/app/layout.tsx.
+ * ============================================================
+ */
+
+/* ── TAILWIND LAYERS ────────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── GOOGLE FONTS ──────────────────────────────────────────────────────── */
+/*
+ * In Next.js 14 App Router, we use next/font/google (src/app/layout.tsx).
+ * The @import below is the FALLBACK for any non-Next.js context.
+ * You can delete this if you're exclusively using next/font/google.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+/* ── CSS CUSTOM PROPERTIES ─────────────────────────────────────────────── */
+/*
+ * These extend Tailwind's utility classes for values that don't
+ * map cleanly to Tailwind (easing functions, clamp(), etc.).
+ * Access them anywhere with: var(--ease-out), etc.
+ */
+:root {
+  /* Easing curves — not available as Tailwind utilities */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-circ: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Fluid section padding — scales with viewport */
+  --section-padding: clamp(5rem, 9vw, 9rem);
+
+  /* Fluid container padding — comfortable on all screen sizes */
+  --container-pad: clamp(1.25rem, 4.5vw, 5rem);
+}
+
+/* ── BASE LAYER OVERRIDES ──────────────────────────────────────────────── */
+@layer base {
+  /* Smooth scroll + antialiasing */
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Global body — background and font from Tailwind config tokens */
+  body {
+    @apply bg-black-primary text-white-off font-sans font-light;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* Premium 3px gold scrollbar */
+  ::-webkit-scrollbar       { width: 3px; }
+  ::-webkit-scrollbar-track { @apply bg-black-primary; }
+  ::-webkit-scrollbar-thumb { @apply bg-gold; }
+
+  /* Gold text selection */
+  ::selection {
+    @apply bg-gold text-black-primary;
+  }
+
+  /* Focus ring — gold instead of default blue ring */
+  :focus-visible {
+    outline: 1px solid theme('colors.gold');
+    outline-offset: 4px;
+  }
+
+  /* Base link and image resets */
+  a   { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+}
+
+/* ── COMPONENT LAYER ───────────────────────────────────────────────────── */
+/*
+ * Reusable CSS component classes.
+ * Use these when a Tailwind string would be repeated 3+ times.
+ * In React, prefer componentised JSX over CSS components.
+ */
+@layer components {
+
+  /* ── CONTAINER ─── */
+  .container-custom {
+    max-width: theme('maxWidth.container');
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-pad);
+    padding-right: var(--container-pad);
+  }
+
+  /* ── SECTION SPACING ─── */
+  .section-padding {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+  }
+
+  /* ── SCROLL REVEAL ───────────────────────────────────────────────────
+   * Elements start hidden (opacity-0, translateY).
+   * JavaScript's IntersectionObserver adds .visible to reveal them.
+   * Used on all major content blocks for a premium entrance effect.
+   */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger delays for grid items — add data-delay="1|2|3" to elements */
+  .reveal[data-delay="1"] { transition-delay: 0.10s; }
+  .reveal[data-delay="2"] { transition-delay: 0.20s; }
+  .reveal[data-delay="3"] { transition-delay: 0.30s; }
+  .reveal[data-delay="4"] { transition-delay: 0.40s; }
+
+  /* ── SECTION LABEL ─── */
+  /* The small gold label that appears above every section heading */
+  .section-label {
+    @apply inline-flex items-center gap-3 text-gold font-medium uppercase tracking-widest;
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    @apply bg-gold flex-shrink-0;
+  }
+
+  /* ── GRAIN OVERLAY ───────────────────────────────────────────────────
+   * Subtle paper grain applied as a body::after in layout.tsx.
+   * Gives depth to the flat black background.
+   */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+
+  /* ── MINI BAR CHART ──────────────────────────────────────────────────
+   * Pure CSS bar charts used inside SEO Case Study metric cards.
+   * Heights are set via inline style — see MiniBarChart component.
+   */
+  .mini-bars {
+    @apply flex items-end gap-px mt-2;
+    height: 32px;
+  }
+
+  .mini-bar {
+    @apply flex-1 rounded-t-sm;
+    background: rgba(198, 167, 94, 0.12);
+    transition: background 0.3s;
+  }
+
+  .mini-bar.active {
+    @apply bg-gold;
+  }
+}
+
+/* ── UTILITIES LAYER ────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Fluid font sizes using clamp() — not possible with Tailwind alone */
+  .text-display    { font-size: clamp(3.2rem,  6.5vw, 5.8rem);  line-height: 1.03; }
+  .text-heading-xl { font-size: clamp(2.4rem,  4.5vw, 3.75rem); line-height: 1.06; }
+  .text-heading-lg { font-size: clamp(1.8rem,  3vw,   2.8rem);  line-height: 1.2;  }
+  .text-hero-vp    { font-size: clamp(0.9rem,  1.3vw, 1rem);    line-height: 1.85; }
+  .text-contact-h  { font-size: clamp(2.5rem,  4.8vw, 4.25rem); line-height: 1.06; }
+
+  /* Section border separator */
+  .section-border-top    { border-top: 1px solid theme('colors.border-default'); }
+  .section-border-bottom { border-bottom: 1px solid theme('colors.border-default'); }
+
+  /* Gold gradient underline — for decorative heading accents */
+  .gold-underline {
+    position: relative;
+  }
+
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    @apply bg-gold;
+  }
+}

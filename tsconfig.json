@@ -1,0 +1,38 @@
+{
+  /*
+   * TypeScript Configuration
+   * ─────────────────────────────────────────────────────────
+   * strict: true    → enables all strict type checks.
+   *                   Catches bugs early. Keep this on.
+   * baseUrl + paths → enables @/* import aliases.
+   *                   Write: import { Button } from "@/components/ui/Button"
+   *                   Instead of: "../../components/ui/Button"
+   */
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    /* Path aliases — use @/ to reference src/ from anywhere */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
