@@ -44,7 +44,7 @@ export function buildMetadata(params: PageMetaParams): Metadata {
   const canonicalUrl = `${SITE_META.siteUrl}${canonicalPath}`;
 
   return {
-    // ── Core tags ──────────────────────────────────────────────────────────
+    // ── Core tags ─────────────────────────────────────────────────────────
     title:       fullTitle,
     description,
 
@@ -83,7 +83,7 @@ export function buildMetadata(params: PageMetaParams): Metadata {
       images:      [`${SITE_META.siteUrl}${ogImage}`],
     },
 
-    // ── Robots ─────────────────────────────────────────────────────────────
+    // ── Robots ──────────────────────────────────────────────────────────
     // All pages are indexable by default. Override per page if needed:
     //   robots: { index: false, follow: false }  ← for /thank-you, etc.
     robots: {
@@ -107,7 +107,7 @@ export function buildMetadata(params: PageMetaParams): Metadata {
  *
  * WHY THIS MATTERS:
  * Google uses this to build your Knowledge Panel and confirm your identity
- * across your sameAs profiles (GitHub, LinkedIn, Twitter).
+ * across your sameAs profiles (GitHub, LinkedIn, Instagram).
  */
 export function getPersonSchema() {
   return {
@@ -124,12 +124,12 @@ export function getPersonSchema() {
         sameAs: [
           SITE_META.github,
           SITE_META.linkedin,
-          SITE_META.twitter,
+          SITE_META.Instagram,
         ],
         address: {
           "@type":          "PostalAddress",
-          addressLocality:  "Port Harcourt",
-          addressRegion:    "Rivers State",
+          addressLocality:  "Abuja",
+          addressRegion:    "Federal Capital Territory",
           addressCountry:   "NG",
         },
         knowsAbout: [
