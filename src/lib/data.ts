@@ -40,13 +40,13 @@ export const SITE_META = {
   name:        "OTAIGHO",
   initials:    "OTAIGHO",
   title:       "SEO Specialist & Web Developer",
-  location:    "Warri city, Nigeria",
-  email:       "hello@yourportfolio.com",
+  location:    "Abuja, Nigeria",
+  email:       "iam.otaigho@gmail.com",
   siteUrl:     "https://yourportfolio.com",
-  github:      "https://github.com/yourusername",
-  linkedin:    "https://linkedin.com/in/yourusername",
-  twitter:     "https://twitter.com/yourusername",
-  whatsapp:    "https://wa.me/2348000000000",
+  github:      "https://github.com/igho3",
+  linkedin:    "https://www.linkedin.com/in/emmanuel-owarieta-igho-1baa99371?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  Instagram:     "https://instagram.com/iam_otaigho1",
+  whatsapp:    "https://wa.me/09168028167",
   available:   true, // toggle to false to hide "Available" badge
 } as const;
 
